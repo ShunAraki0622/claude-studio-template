@@ -1,13 +1,14 @@
 # Claude Studio Template
 
 <p align="center">
-  <strong>複数プロジェクト・複数事業を Claude Code で横断管理するための CLAUDE.md テンプレート集</strong>
+  <strong>複数プロジェクト・複数事業を Claude Code で横断管理するための CLAUDE.md を、AI との対話で作るテンプレート</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License">
   <img src="https://img.shields.io/badge/Claude%20Code-Compatible-purple" alt="Claude Code">
-  <img src="https://img.shields.io/badge/CLAUDE.md-Template-orange" alt="Template">
+  <img src="https://img.shields.io/badge/Codex-AGENTS.md-black" alt="Codex">
+  <img src="https://img.shields.io/badge/CLAUDE.md-Prompt-orange" alt="Prompt">
 </p>
 
 ---
@@ -19,16 +20,17 @@ Claude Code を **本業＋副業＋新規事業** など、複数プロジェ�
 - 会社をまたいだ情報が混ざる
 - デスクトップに作業ファイルが散乱する
 - 各プロジェクトで振る舞いが安定しない
-- 環境情報（Desktop vs Code vs プラグイン）が混乱する
+- 社外向けのトーン指定のせいで、自分への返事の口調まで変わる
 
-このリポジトリは、それらを **1つの CLAUDE.md（スタジオ運用ルール）** で解決する **実践済みテンプレート** です。
+このリポジトリは、それらを防ぐ **1つの CLAUDE.md（ルール帳）** を、**プロンプトを貼って質問に答えるだけ** で作れるようにしたものです。
+Codex を使う人は、同じプロンプトで **AGENTS.md** を作れます。
 
 ## 🎯 想定ユーザー
 
 - Claude Code を本業＋副業などで **複数プロジェクトを横断管理** している人
+- CLAUDE.md を書いたことがない・何を書けばいいか分からない人
 - **機密・情報分離** をルール化したい人
-- **チームエージェント** を活用して業務を分業したい人
-- Claude Code の **運用ノウハウ** を体系化したい人
+- Claude Code と Codex の **両方** を使っている人
 
 ## 📁 リポジトリ構成
 
@@ -38,89 +40,89 @@ claude-studio-template/
 ├── LICENSE                       ← MIT
 │
 ├── template/
-│   └── CLAUDE.md                ← ⭐ 汎用テンプレート（プレースホルダ入り）
+│   └── PROMPT.md                ← ⭐ ルール帳を対話で作るプロンプト
 │
 ├── examples/
 │   └── sample-studio/
-│       └── CLAUDE.md            ← 📖 実例（サニタイズ済み実運用者の設定）
+│       └── CLAUDE.md            ← 📖 書き上がったルール帳の実例（サニタイズ済み）
 │
 └── docs/
-    ├── QUICK_START.md           ← 🚀 5分で始めるガイド
-    ├── FIELD_GUIDE.md           ← 📚 各セクションの意味と書き方
+    ├── QUICK_START.md           ← 🚀 15分で始めるガイド
+    ├── FIELD_GUIDE.md           ← 📚 各見出しの意味と書き方
     └── ANTI_PATTERNS.md         ← ⚠️ やりがちな失敗例
 ```
 
-## 🚀 5分で使い始める
+## 🚀 15分で使い始める
 
-### ステップ 1：テンプレートをダウンロード
+### ステップ 1：ルール帳を置くフォルダを決める
 
-```bash
-git clone https://github.com/ShunAraki0622/claude-studio-template.git
-```
+複数プロジェクトをまとめるなら、親フォルダ（例：`~/Desktop/Claude/`）がおすすめです。
 
-または `Code → Download ZIP` でダウンロード。
+### ステップ 2：Claude Code（または Codex）でフォルダを開く
 
-### ステップ 2：あなたのスタジオディレクトリに配置
-
-Claude Code で使うスタジオディレクトリ（例：`~/Desktop/Claude/`）に、
-`template/CLAUDE.md` をコピーして配置：
-
-```bash
-cp claude-studio-template/template/CLAUDE.md ~/Desktop/Claude/CLAUDE.md
-```
-
-### ステップ 3：プレースホルダを埋める
-
-`<会社A>` `<副業C>` `<あなたの名前>` などのプレースホルダを、
-あなたの環境に合わせて置き換えます。
-
-迷ったら **`examples/sample-studio/CLAUDE.md`** を参考にしてください。
-
-### ステップ 4：Claude Code を起動
+デスクトップアプリなら「コード」でフォルダを選び、ターミナルなら：
 
 ```bash
 cd ~/Desktop/Claude
 claude
 ```
 
-CLAUDE.md が自動的に読み込まれ、Claude がスタジオルールに従って動作します。
+### ステップ 3：プロンプトを貼る
 
-## 🎨 このテンプレートの構造（10セクション）
+[`template/PROMPT.md`](./template/PROMPT.md) の「プロンプト」の枠の中を、まるごとコピーして送ります。
 
-| セクション | 役割 |
+### ステップ 4：質問に答えて、全文を確かめる
+
+AI が 1 つずつ質問します。答え終わると、ファイルに書く前に全文を見せてくれるので、読んでから「OK」と送れば完成です。
+
+詳しくは [`docs/QUICK_START.md`](./docs/QUICK_START.md) を参照。
+
+## 🎨 できあがるルール帳の見出し
+
+| 見出し | 役割 |
 |---|---|
-| ディレクトリ構造 | プロジェクト全体の見取り図 |
-| 起動原則 | 各プロジェクトで `claude` 起動する原則 |
-| 機密・情報分離 | 会社をまたいだ情報混在を防ぐ |
-| 専門知識フレームワーク | 業務で使う共通言語（任意） |
-| 共通ツール運用 | Notion / Slack / Calendar 等のルール |
-| チームエージェント運用 | サブエージェント並列化の判断軸 |
-| 出力スタイル | Claude の返答スタイル指定 |
-| ファイル出力ルール | デスクトップ汚染防止・保存先ルール |
-| CLAUDE.md 作成ルール | 子 CLAUDE.md を作るときの事故防止 |
-| 環境スタック | 「Claude Code を更新」の混乱回避 |
+| このフォルダについて | 誰の・何のためのフォルダか |
+| 私のこと | 毎回の前提にしてほしい自分のこと |
+| 話し方 | AI からあなたへの返事のスタイル |
+| フォルダの構成 | プロジェクト全体の見取り図 |
+| 情報を混ぜない | 会社・案件をまたいだ情報混在を防ぐ |
+| 守る物 | 漏れたら終わる物（名前だけ）と、その扱い |
+| 道具と、外に出す文書のルール | Notion / Slack / Calendar 等と、社外文書のトーン（適用先つき） |
+| 仕事の共通言語 | 業務で使う共通の考え方（任意） |
+| ファイルの置き場所 | デスクトップ汚染防止・保存先ルール |
+| 動き方の約束 | 確認してから動く・先に手順を見せる・手分けの判断 |
+| 記録と決裁箱 | 作業の記録と、判断待ちの置き場（任意） |
+| このルール帳の育て方 | 事故が起きたら 1 行足す、「なぜ」を添える |
 
-詳細な使い方は `docs/FIELD_GUIDE.md` を参照。
+各見出しの考え方は [`docs/FIELD_GUIDE.md`](./docs/FIELD_GUIDE.md) を参照。
 
 ## 💡 なぜこのテンプレートが役立つのか
 
+### 穴埋めではなく、対話で作る
+
+ひな形の `<>` を自分で書き換える代わりに、AI が 1 つずつ聞いて、あなたの言葉でルール帳を書きます。
+すでに CLAUDE.md がある人は、上書きせず「足す所・直す所」の案から始まります。
+
 ### 実運用で判明した「落とし穴」を先回りで防いでいます
 
-- 🚨 **子 CLAUDE.md のトーン指定でユーザー返答が意図せず変わる問題** → 適用対象を明記するルール
+答えなくても必ず入るルールとして、次の事故防止を組み込んでいます：
+
+- 🚨 **社外向けのトーン指定で、自分への返事の口調まで変わる問題** → 適用先を必ず書くルール
 - 🚨 **デスクトップに作業ファイルが散乱する問題** → 保存先ルールを事前定義
-- 🚨 **「Claude Code を更新」の意味が3層で違う問題** → 環境スタックを明文化
-- 🚨 **会社をまたいだ情報混在** → 機密・情報分離ルール
+- 🚨 **会社をまたいだ情報混在** → 混ぜる時は先に許可を取るルール
+- 🚨 **パスワードや顧客名簿がファイルに紛れ込む問題** → 「名前だけ」書き、中身は置かないルール
 
-### 実例で理解を深めやすい
+### Claude Code と Codex の両方で使える
 
-`examples/sample-studio/` に、実運用者のリアルな設定を**サニタイズ**した実例があります。
-「テンプレのプレースホルダ、こう埋めればいいのか」がすぐわかります。
+Claude Code なら `CLAUDE.md`、Codex なら `AGENTS.md` を作ります。両方使う人は、本文を `AGENTS.md` に書き、`CLAUDE.md` から `@AGENTS.md` で読み込む形にします。
 
 ## 📖 詳細ドキュメント
 
-- **[QUICK_START.md](./docs/QUICK_START.md)** — 5分で始めるガイド
-- **[FIELD_GUIDE.md](./docs/FIELD_GUIDE.md)** — 各セクションの意味と書き方
+- **[QUICK_START.md](./docs/QUICK_START.md)** — 15分で始めるガイド
+- **[FIELD_GUIDE.md](./docs/FIELD_GUIDE.md)** — 各見出しの意味と書き方
 - **[ANTI_PATTERNS.md](./docs/ANTI_PATTERNS.md)** — やりがちな失敗例と回避策
+
+以前の穴埋め式のひな形（`template/CLAUDE.md`）は、[こちらの履歴](https://github.com/ShunAraki0622/claude-studio-template/blob/afee9deca086b38e79dee2e9a077fc35186f62dd/template/CLAUDE.md) から参照できます。
 
 ## 🤝 コントリビュート
 
